@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Recyclable Materials Detection API",
+    "description": "API for detecting recyclable materials using YOLOv8",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Check if API is healthy and model is loaded"
+      }
+    },
+    {
+      "name": "Get Classes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/classes",
+          "host": ["{{baseUrl}}"],
+          "path": ["classes"]
+        },
+        "description": "Get all available detection classes and material categories"
+      }
+    },
+    {
+      "name": "Predict - File Upload",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/image.jpg",
+              "description": "Image file to analyze"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict?confidence=0.25&save_annotated=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["predict"],
+          "query": [
+            {
+              "key": "confidence",
+              "value": "0.25",
+              "description": "Confidence threshold (0.0-1.0)"
+            },
+            {
+              "key": "save_annotated",
+              "value": "false",
+              "description": "Save annotated image"
+            }
+          ]
+        },
+        "description": "Detect objects in uploaded image file"
+      }
+    },
+    {
+      "name": "Predict - Base64",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_base64\": \"BASE64_ENCODED_IMAGE_STRING_HERE\",\n  \"confidence\": 0.25,\n  \"return_image\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict/base64",
+          "host": ["{{baseUrl}}"],
+          "path": ["predict", "base64"]
+        },
+        "description": "Detect objects in base64 encoded image"
+      }
+    },
+    {
+      "name": "Predict - Batch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "files",
+              "type": "file",
+              "src": "/path/to/image1.jpg"
+            },
+            {
+              "key": "files",
+              "type": "file",
+              "src": "/path/to/image2.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/predict/batch?confidence=0.25",
+          "host": ["{{baseUrl}}"],
+          "path": ["predict", "batch"],
+          "query": [
+            {
+              "key": "confidence",
+              "value": "0.25"
+            }
+          ]
+        },
+        "description": "Batch prediction on multiple images (max 20)"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

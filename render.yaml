@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: recyclables-detection-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: MODEL_PATH
+        value: yolov8_custom/train/weights/best.pt

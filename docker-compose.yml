@@ -1,0 +1,26 @@
+# Docker Compose configuration for development and testing
+
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: recyclables-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+      - ../yolov8_custom:/app/yolov8_custom:ro
+    environment:
+      - MODEL_PATH=/app/yolov8_custom/train/weights/best.pt
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
