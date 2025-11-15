@@ -8,18 +8,18 @@ from pathlib import Path
 from typing import List
 
 # Base directory
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 
 # Model Configuration
 MODEL_PATH = os.getenv(
     "MODEL_PATH", 
-    str(BASE_DIR / "yolov8_custom" / "train" / "weights" / "best.pt")
+    str(BASE_DIR / "best.pt")
 )
 
 # Backup model paths
 BACKUP_MODEL_PATHS = [
-    str(BASE_DIR / "yolov8_custom" / "train" / "weights" / "last.pt"),
     str(BASE_DIR / "yolov8n.pt"),
+    str(BASE_DIR / "yolov11n.pt"),
 ]
 
 # Data Configuration
